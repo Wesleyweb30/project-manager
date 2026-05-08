@@ -1,6 +1,6 @@
 # Project Manager API
 
-API REST para gerenciamento de projetos, construída com **NestJS**, **Prisma** e **PostgreSQL** (Neon).
+API REST para gerenciamento de projetos e tarefas, construída com **NestJS**, **Prisma** e **PostgreSQL** (Neon).
 
 ---
 
@@ -67,17 +67,17 @@ Acesse `http://localhost:3000/api` para explorar os endpoints via Swagger UI.
 
 ## Endpoints
 
-Base URL: `/v1/projects`
+### Projetos — `/v1/projects`
 
-| Método | Rota              | Descrição               |
-|--------|-------------------|-------------------------|
-| GET    | `/v1/projects`    | Lista todos os projetos |
-| GET    | `/v1/projects/:id`| Busca projeto por ID    |
-| POST   | `/v1/projects`    | Cria um novo projeto    |
-| PUT    | `/v1/projects/:id`| Atualiza um projeto     |
-| DELETE | `/v1/projects/:id`| Remove um projeto       |
+| Método | Rota               | Descrição               |
+|--------|--------------------|-------------------------|
+| GET    | `/v1/projects`     | Lista todos os projetos |
+| GET    | `/v1/projects/:id` | Busca projeto por ID    |
+| POST   | `/v1/projects`     | Cria um novo projeto    |
+| PUT    | `/v1/projects/:id` | Atualiza um projeto     |
+| DELETE | `/v1/projects/:id` | Remove um projeto       |
 
-### Body (POST / PUT)
+#### Body (POST / PUT)
 
 ```json
 {
@@ -85,6 +85,33 @@ Base URL: `/v1/projects`
   "description": "Descrição opcional"
 }
 ```
+
+---
+
+### Tarefas — `/v1/projects/:projectId/tasks`
+
+| Método | Rota                                           | Descrição                        |
+|--------|------------------------------------------------|----------------------------------|
+| GET    | `/v1/projects/:projectId/tasks`                | Lista todas as tarefas do projeto |
+| GET    | `/v1/projects/:projectId/tasks/:taskId`        | Busca tarefa por ID              |
+| POST   | `/v1/projects/:projectId/tasks`                | Cria uma nova tarefa             |
+| PUT    | `/v1/projects/:projectId/tasks/:taskId`        | Atualiza uma tarefa              |
+| DELETE | `/v1/projects/:projectId/tasks/:taskId`        | Remove uma tarefa                |
+
+#### Body (POST / PUT)
+
+```json
+{
+  "title": "Minha Tarefa",
+  "description": "Descrição opcional",
+  "status": "TODO",
+  "priority": "MEDIUM",
+  "dueDate": "2026-12-31T00:00:00.000Z"
+}
+```
+
+**`status`**: `TODO` | `IN_PROGRESS` | `DONE`  
+**`priority`**: `LOW` | `MEDIUM` | `HIGH`
 
 ---
 
